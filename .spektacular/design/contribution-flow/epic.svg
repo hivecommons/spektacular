@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 852 288" width="852" height="288" role="img" aria-label="An approved epic covers specs A, B and C. Spec A is built first. Spec B is blocked by A and is built after A merges. Spec C needs a design and waits, without holding up A and B.">
+<title>An approved epic covers specs A, B and C. Spec A is built first. Spec B is blocked by A and is built after A merges. Spec C needs a design and waits, without holding up A and B.</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.d-t{font-size:13px;font-weight:600}
+.d-s,.d-l{font-size:11px}
+.d-l{font-weight:500}
+.d-row,.d-m,.d-s.ok,.d-s.warn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.d-row{font-size:10.5px;letter-spacing:.08em}
+.d-m{font-size:11.5px}
+.d-s.ok,.d-s.warn{font-size:10.5px}
+.d-a.dashed{stroke-dasharray:5 4}
+.bg{fill:#ffffff}
+.d-box{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1.2}
+.d-gate{fill:#f3effe;stroke:#6d28d9;stroke-width:1.6}
+.d-okbox{fill:rgba(26,127,55,.10);stroke:#1a7f37;stroke-width:1.2}
+.d-warnbox{fill:rgba(154,103,0,.10);stroke:#9a6700;stroke-width:1.2}
+.d-dash{fill:none;stroke:#9a6700;stroke-width:1.2;stroke-dasharray:5 4}
+.d-t{fill:#1f2328}
+.d-s,.d-row,.d-l{fill:#59636e}
+.d-l.ok,.d-m.ok,.d-s.ok{fill:#1a7f37}
+.d-l.warn,.d-m.warn,.d-s.warn{fill:#9a6700}
+.d-l.accent{fill:#6d28d9}
+.d-a{fill:none;stroke:#59636e;stroke-width:1.5}
+.d-a.ok{stroke:#1a7f37}
+.d-a.warn{stroke:#9a6700}
+.m-muted{fill:#59636e}
+.m-ok{fill:#1a7f37}
+.m-warn{fill:#9a6700}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117}
+.d-box{fill:#161b22;stroke:#30363d;stroke-width:1.2}
+.d-gate{fill:#1a1033;stroke:#a78bfa;stroke-width:1.6}
+.d-okbox{fill:rgba(63,185,80,.14);stroke:#3fb950;stroke-width:1.2}
+.d-warnbox{fill:rgba(210,153,34,.15);stroke:#d29922;stroke-width:1.2}
+.d-dash{fill:none;stroke:#d29922;stroke-width:1.2;stroke-dasharray:5 4}
+.d-t{fill:#e6edf3}
+.d-s,.d-row,.d-l{fill:#8b949e}
+.d-l.ok,.d-m.ok,.d-s.ok{fill:#3fb950}
+.d-l.warn,.d-m.warn,.d-s.warn{fill:#d29922}
+.d-l.accent{fill:#a78bfa}
+.d-a{fill:none;stroke:#8b949e;stroke-width:1.5}
+.d-a.ok{stroke:#3fb950}
+.d-a.warn{stroke:#d29922}
+.m-muted{fill:#8b949e}
+.m-ok{fill:#3fb950}
+.m-warn{fill:#d29922}}
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-muted" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="ah-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-ok" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="ah-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-warn" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="bg" x="-16" y="-16" width="852" height="288" rx="10"/>
+              <rect class="d-gate" x="20" y="100" width="170" height="60" rx="8"/>
+              <text class="d-t" x="105" y="124" text-anchor="middle">Epic issue</text>
+              <text class="d-s ok" x="105" y="144" text-anchor="middle">approved-direction</text>
+
+              <path class="d-a" d="M190,130 H230 V41 H286" marker-end="url(#ah)"/>
+              <path class="d-a" d="M230,130 H286" marker-end="url(#ah)"/>
+              <path class="d-a" d="M230,130 V219 H286" marker-end="url(#ah)"/>
+              <text class="d-l accent" x="238" y="96">covers</text>
+
+              <rect class="d-box" x="290" y="16" width="200" height="50" rx="8"/>
+              <text class="d-t" x="390" y="38" text-anchor="middle">Spec A</text>
+              <text class="d-s ok" x="390" y="56" text-anchor="middle">approved-direction</text>
+
+              <path class="d-a" d="M440,66 V101" marker-end="url(#ah)"/>
+              <text class="d-l" x="448" y="88">blocks</text>
+
+              <rect class="d-box" x="290" y="105" width="200" height="50" rx="8"/>
+              <text class="d-t" x="390" y="127" text-anchor="middle">Spec B</text>
+              <text class="d-s ok" x="390" y="145" text-anchor="middle">approved-direction</text>
+
+              <rect class="d-box" x="290" y="194" width="200" height="50" rx="8"/>
+              <text class="d-t" x="390" y="216" text-anchor="middle">Spec C</text>
+              <text class="d-s warn" x="390" y="234" text-anchor="middle">needs-design</text>
+
+              <path class="d-a ok" d="M490,41 H596" marker-end="url(#ah-ok)"/>
+              <text class="d-l ok" x="543" y="33" text-anchor="middle">builds</text>
+              <path class="d-a ok" d="M490,130 H596" marker-end="url(#ah-ok)"/>
+              <text class="d-l ok" x="543" y="122" text-anchor="middle">builds</text>
+              <path class="d-a warn dashed" d="M490,219 H596" marker-end="url(#ah-warn)"/>
+              <text class="d-l warn" x="543" y="211" text-anchor="middle">held</text>
+
+              <rect class="d-box" x="600" y="16" width="200" height="50" rx="8"/>
+              <text class="d-t" x="700" y="38" text-anchor="middle">PRs: Refs #A</text>
+              <text class="d-s" x="700" y="56" text-anchor="middle">built first</text>
+              <rect class="d-box" x="600" y="105" width="200" height="50" rx="8"/>
+              <text class="d-t" x="700" y="127" text-anchor="middle">PRs: Refs #B</text>
+              <text class="d-s" x="700" y="145" text-anchor="middle">after A merges</text>
+              <rect class="d-dash" x="600" y="194" width="200" height="50" rx="8"/>
+              <text class="d-t" x="700" y="216" text-anchor="middle">Waits</text>
+              <text class="d-s" x="700" y="234" text-anchor="middle">until its design is approved</text>
+            
+</svg>

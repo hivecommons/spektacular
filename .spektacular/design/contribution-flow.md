@@ -21,17 +21,7 @@ document_status: draft
 
 **We should use our own process.** Spektacular is a spec-driven development tool. Its own repos should take contributions the way it asks its users to work.
 
-```
-  TODAY
-  Issue filed ──picks up──▶ Hive agent ──opens──▶ Pull request ──first look──▶ Maintainer
-  any author,               within minutes        code arrives first           reads intent
-  any size                                                                     from the diff
-
-  PROPOSED
-  Issue ──read by──▶ Approver ──approved──▶ Hive agent ──opens──▶ Pull requests
-  bug, idea          triages and            or a person           build what was
-  or spec            reviews                                      agreed
-```
+![Today a maintainer first sees a change after the PR exists; under the proposal the approver reviews the issue before anyone builds](contribution-flow/today-vs-proposed.svg)
 
 The review moves from the end of the chain to the start. Today intent is first seen in a diff. Under the proposal it's agreed before anyone builds.
 
@@ -46,36 +36,7 @@ The review moves from the end of the chain to the start. Today intent is first s
 
 ## The flow
 
-```
-  ┌────────────────────────────┐
-  │ 1. OPEN AN ISSUE           │
-  │ In the main repo: a bug,   │
-  │ an idea or a spec          │
-  └─────────────┬──────────────┘
-                │
-                ▼
-  ┌────────────────────────────┐  needs-spec, needs-plan,     ┌──────────────────────┐
-  │ 2. TRIAGE AND REVIEW       │  needs-design or comments    │ Contributor adds the │
-  │ OWNERS approver            │─────────────────────────────▶│ spec, plan, design   │
-  │ classifies and reviews     │◀─────────────────────────────│ or changes           │
-  └──────┬──────────────┬──────┘                              └──────────────────────┘
-         │              │ close
-         │              └───────────▶ Closed, with the reason
-         │ approved-direction
-         ▼
-  ┌────────────────────────────┐
-  │ 3. BUILD                   │
-  │ One PR in each repo the    │
-  │ change touches             │
-  └─────────────┬──────────────┘
-                │
-                ▼
-  ┌────────────────────────────┐
-  │ 4. MERGE                   │
-  │ Prow /lgtm and /approve,   │
-  │ tide merges                │
-  └────────────────────────────┘
-```
+![The flow: open an issue, triage and review, build, merge](contribution-flow/flow.svg)
 
 One gate, at triage. Asking for a spec, plan or design sends the issue back round the loop. Nothing is built until it carries `approved-direction`.
 
@@ -93,18 +54,7 @@ A proposal too big to review as one spec comes as an **epic**: a parent issue de
 
 An OWNERS approver labels the issue `bug` or `enhancement` and decides what it needs:
 
-```
-  New issue
-   │
-   ├── Bug ──────┬── simple fix ────────────▶ approved-direction
-   │             └── changes behaviour ─────▶ needs-spec
-   │
-   ├── Change ───┬── has a spec ────────────▶ spec review: approved-direction,
-   │             │                            needs-plan or needs-design
-   │             └── no spec ───────────────▶ needs-spec
-   │
-   └── Not for Spektacular ─────────────────▶ closed, with the reason
-```
+![Triage decisions for bugs, changes and issues not for Spektacular](contribution-flow/triage.svg)
 
 A bug fix counts as **simple** when it makes the code do what it's already meant to do: no new behaviour, no change to commands, flags, config or file formats, and no new dependency. Anything else is a change and needs a spec.
 
@@ -127,33 +77,11 @@ A bug fix counts as **simple** when it makes the code do what it's already meant
 
 Building starts only once there's approval. A change can touch more than one repo, so it gets **one PR in each repo it touches**. Every PR references the issue in the main repo with `Refs hivecommons/spektacular#<issue>`. The approver closes the issue once its last PR has merged. A requested plan guides the work but doesn't split it into more PRs.
 
-```
-  ┌──────────────────────────────────┐
-  │ hivecommons/spektacular          │
-  │ Issue #123, holds the spec       │
-  │ approved-direction               │
-  └─────────────────▲────────────────┘
-                    │ Refs hivecommons/spektacular#123
-            ┌───────┴─────────────────┐
-            │                         │
-  ┌─────────┴────────┐    ┌───────────┴──────────┐
-  │ PR in            │    │ PR in                │
-  │ spektacular      │    │ spektacular-website  │
-  └──────────────────┘    └──────────────────────┘
-```
+![One issue in the main repo, with a PR in each repo the change touches](contribution-flow/multi-repo.svg)
 
 **Epics:** approving the epic labels the parent and every child `approved-direction`. Each spec is built in dependency order, with its PRs referencing that spec's child issue. The approver can hold back a single spec with `needs-plan` or `needs-design`. The other specs go ahead unless they depend on it.
 
-```
-  Epic issue ── approved-direction
-   │
-   ├── Spec A ── approved-direction ────────────────▶ PRs "Refs #A"
-   │
-   ├── Spec B ── approved-direction, blocked by A ──▶ PRs "Refs #B", after A merges
-   │
-   └── Spec C ── needs-design ──────────────────────▶ waits for its design;
-                                                      A and B go ahead
-```
+![An approved epic: specs built in dependency order, one held for a design](contribution-flow/epic.svg)
 
 ### 4. Merge
 
