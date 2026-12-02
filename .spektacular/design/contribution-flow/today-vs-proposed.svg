@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 852 237" width="852" height="237" role="img" aria-label="Today a maintainer first sees a change after the pull request exists. In the proposal the approver triages and reviews the issue before any agent or person builds it.">
+<title>Today a maintainer first sees a change after the pull request exists. In the proposal the approver triages and reviews the issue before any agent or person builds it.</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.d-t{font-size:13px;font-weight:600}
+.d-s,.d-l{font-size:11px}
+.d-l{font-weight:500}
+.d-row,.d-m,.d-s.ok,.d-s.warn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.d-row{font-size:10.5px;letter-spacing:.08em}
+.d-m{font-size:11.5px}
+.d-s.ok,.d-s.warn{font-size:10.5px}
+.d-a.dashed{stroke-dasharray:5 4}
+.bg{fill:#ffffff}
+.d-box{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1.2}
+.d-gate{fill:#f3effe;stroke:#6d28d9;stroke-width:1.6}
+.d-okbox{fill:rgba(26,127,55,.10);stroke:#1a7f37;stroke-width:1.2}
+.d-warnbox{fill:rgba(154,103,0,.10);stroke:#9a6700;stroke-width:1.2}
+.d-dash{fill:none;stroke:#9a6700;stroke-width:1.2;stroke-dasharray:5 4}
+.d-t{fill:#1f2328}
+.d-s,.d-row,.d-l{fill:#59636e}
+.d-l.ok,.d-m.ok,.d-s.ok{fill:#1a7f37}
+.d-l.warn,.d-m.warn,.d-s.warn{fill:#9a6700}
+.d-l.accent{fill:#6d28d9}
+.d-a{fill:none;stroke:#59636e;stroke-width:1.5}
+.d-a.ok{stroke:#1a7f37}
+.d-a.warn{stroke:#9a6700}
+.m-muted{fill:#59636e}
+.m-ok{fill:#1a7f37}
+.m-warn{fill:#9a6700}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117}
+.d-box{fill:#161b22;stroke:#30363d;stroke-width:1.2}
+.d-gate{fill:#1a1033;stroke:#a78bfa;stroke-width:1.6}
+.d-okbox{fill:rgba(63,185,80,.14);stroke:#3fb950;stroke-width:1.2}
+.d-warnbox{fill:rgba(210,153,34,.15);stroke:#d29922;stroke-width:1.2}
+.d-dash{fill:none;stroke:#d29922;stroke-width:1.2;stroke-dasharray:5 4}
+.d-t{fill:#e6edf3}
+.d-s,.d-row,.d-l{fill:#8b949e}
+.d-l.ok,.d-m.ok,.d-s.ok{fill:#3fb950}
+.d-l.warn,.d-m.warn,.d-s.warn{fill:#d29922}
+.d-l.accent{fill:#a78bfa}
+.d-a{fill:none;stroke:#8b949e;stroke-width:1.5}
+.d-a.ok{stroke:#3fb950}
+.d-a.warn{stroke:#d29922}
+.m-muted{fill:#8b949e}
+.m-ok{fill:#3fb950}
+.m-warn{fill:#d29922}}
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-muted" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="ah-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-ok" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="ah-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-warn" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="bg" x="-16" y="-16" width="852" height="237" rx="10"/>
+          <text class="d-row" x="20" y="28">TODAY</text>
+          <rect class="d-box" x="20" y="38" width="150" height="50" rx="8"/>
+          <text class="d-t" x="95" y="60" text-anchor="middle">Issue filed</text>
+          <text class="d-s" x="95" y="78" text-anchor="middle">any author, any size</text>
+          <path class="d-a" d="M170,63 H226" marker-end="url(#ah)"/>
+          <text class="d-l" x="200" y="55" text-anchor="middle">picks up</text>
+          <rect class="d-box" x="230" y="38" width="150" height="50" rx="8"/>
+          <text class="d-t" x="305" y="60" text-anchor="middle">Hive agent</text>
+          <text class="d-s" x="305" y="78" text-anchor="middle">within minutes</text>
+          <path class="d-a" d="M380,63 H436" marker-end="url(#ah)"/>
+          <text class="d-l" x="410" y="55" text-anchor="middle">opens</text>
+          <rect class="d-box" x="440" y="38" width="150" height="50" rx="8"/>
+          <text class="d-t" x="515" y="60" text-anchor="middle">Pull request</text>
+          <text class="d-s" x="515" y="78" text-anchor="middle">code arrives first</text>
+          <path class="d-a" d="M590,63 H646" marker-end="url(#ah)"/>
+          <text class="d-l" x="620" y="55" text-anchor="middle">first look</text>
+          <rect class="d-box" x="650" y="38" width="150" height="50" rx="8"/>
+          <text class="d-t" x="725" y="60" text-anchor="middle">Maintainer</text>
+          <text class="d-s" x="725" y="78" text-anchor="middle">reads intent from diff</text>
+
+          <text class="d-row" x="20" y="128">PROPOSED</text>
+          <rect class="d-box" x="20" y="138" width="150" height="50" rx="8"/>
+          <text class="d-t" x="95" y="160" text-anchor="middle">Issue</text>
+          <text class="d-s" x="95" y="178" text-anchor="middle">bug, idea or spec</text>
+          <path class="d-a" d="M170,163 H226" marker-end="url(#ah)"/>
+          <text class="d-l" x="200" y="155" text-anchor="middle">read by</text>
+          <rect class="d-gate" x="230" y="138" width="150" height="50" rx="8"/>
+          <text class="d-t" x="305" y="160" text-anchor="middle">Approver</text>
+          <text class="d-s" x="305" y="178" text-anchor="middle">triages and reviews</text>
+          <path class="d-a ok" d="M380,163 H436" marker-end="url(#ah-ok)"/>
+          <text class="d-l ok" x="410" y="155" text-anchor="middle">approved</text>
+          <rect class="d-box" x="440" y="138" width="150" height="50" rx="8"/>
+          <text class="d-t" x="515" y="160" text-anchor="middle">Hive agent</text>
+          <text class="d-s" x="515" y="178" text-anchor="middle">or a person</text>
+          <path class="d-a" d="M590,163 H646" marker-end="url(#ah)"/>
+          <text class="d-l" x="620" y="155" text-anchor="middle">opens</text>
+          <rect class="d-box" x="650" y="138" width="150" height="50" rx="8"/>
+          <text class="d-t" x="725" y="160" text-anchor="middle">Pull requests</text>
+          <text class="d-s" x="725" y="178" text-anchor="middle">build what was agreed</text>
+        
+</svg>
