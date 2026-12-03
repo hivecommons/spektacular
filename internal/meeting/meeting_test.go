@@ -181,6 +181,32 @@ func TestEngine_SayDroppedWhenConversationMovedOn(t *testing.T) {
 	require.Equal(t, []Intent{{Type: IntentSay, Text: "Yes."}}, out)
 }
 
+// An ask proposed at a pause must still be at a pause when the model's reply
+// lands: the session keeps consuming segments during the model call, and
+// speech that arrived since defers the question to a later decision.
+func TestEngine_AskDroppedWhenConversationMovedOn(t *testing.T) {
+	now := time.Unix(0, 0)
+	e := NewEngine(Options{Settings: DefaultSettings()})
+	e.Start(now)
+	e.HandleEvent(Event{Type: EventSegment, Speaker: &Person{Name: "Ana"}, Text: "We discussed the export.", Final: true}, now)
+	req, ok := e.Due(now.Add(DefaultPause))
+	require.True(t, ok)
+	require.True(t, req.AskAllowed)
+	// The room resumed speaking 100ms after the decision was taken; the
+	// reply lands 200ms in, 100ms after the latest speech.
+	resumed := now.Add(100 * time.Millisecond)
+	e.HandleEvent(Event{Type: EventSegment, Speaker: &Person{Name: "Bo"}, Text: "Actually, use JSON.", Final: true}, resumed)
+	out := e.Apply(req, Response{Asks: []ProposedAsk{{Text: "Which format?"}}}, nil, now.Add(200*time.Millisecond))
+	require.Empty(t, out, "the ask would land 100ms after the latest speech, not at a pause")
+
+	// The next pause may ask again.
+	req, ok = e.Due(resumed.Add(DefaultPause))
+	require.True(t, ok)
+	out = e.Apply(req, Response{Asks: []ProposedAsk{{Text: "Which format?"}}}, nil, resumed.Add(DefaultPause))
+	require.Len(t, out, 1)
+	require.Equal(t, IntentAsk, out[0].Type)
+}
+
 func TestEngine_FailedDecisionAndLimits(t *testing.T) {
 	now := time.Unix(0, 0)
 	e := NewEngine(Options{Settings: DefaultSettings()})

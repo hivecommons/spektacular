@@ -33,6 +33,11 @@ type Engine struct {
 	// only allowed while it holds.
 	lastAddressed bool
 	inFlight      bool
+	// turnFinal is lastFinal as it was when the in-flight turn was taken:
+	// a pause ask is only applied while no final segment arrived during
+	// the model call, the same "still true when the reply lands" rule say
+	// follows. Zero when no turn is in flight.
+	turnFinal time.Time
 
 	notes     map[string][]string
 	questions []Question
@@ -345,6 +350,7 @@ func (e *Engine) Due(now time.Time) (Request, bool) {
 	e.addressedDue = false
 	e.newSinceTurn = false
 	e.inFlight = true
+	e.turnFinal = e.lastFinal
 	req := e.request(KindTurn, now)
 	req.Trigger = trigger
 	req.AskAllowed = trigger == TriggerPause && e.asksLeft(now) > 0
@@ -410,6 +416,15 @@ func (e *Engine) Apply(req Request, resp Response, err error, now time.Time) []I
 		}
 		if req.Trigger != TriggerPause {
 			e.logf("dropping ask outside a pause: %q", a.Text)
+			continue
+		}
+		// The pause must still hold when the reply lands, not only when the
+		// decision was taken: the session keeps consuming segments during
+		// the model call, and speech that arrived since makes this ask land
+		// mid-conversation (and possibly already answered). The next pause
+		// decision re-derives the question from the window.
+		if !e.lastFinal.Equal(e.turnFinal) {
+			e.logf("dropping ask: the meeting resumed speaking before the reply landed: %q", a.Text)
 			continue
 		}
 		if in, ok := e.ask(a, now); ok {
