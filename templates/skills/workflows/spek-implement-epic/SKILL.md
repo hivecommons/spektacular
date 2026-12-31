@@ -61,6 +61,8 @@ Use your agent's own way of running sub-agents in the background, so independent
 
 **Never set a timed wake-up while children run.** Do not use a scheduled wake-up, a timer, a recurring job or a command that sleeps to check on your children: each child's hand-back, or its completion notice, is what wakes you. A wake-up still pending once the work is done keeps the session running with nothing left to do.
 
+If your agent runs only one child at a time (IBM Bob, for one, runs a single subtask at a time and pauses you while it runs), start the ready specs one after another instead. Nothing else in the loop changes.
+
 A child that handed back a `QUESTION:` and is waiting for its answer still counts as running. Never start a second child for a spec that already has one, waiting or not. A child that ended without a hand-back is no longer running (Step 6).
 
 # Step 4: The child prompt
@@ -85,6 +87,8 @@ A child ends every turn that stops its work with a final message whose **first l
 - `DONE: <spec>`, followed by the completion summary the implement workflow's finished step reports, and every knowledge entry it wrote (tier, store, path, why): a child writes durable knowledge itself through the `spek-knowledge` skill.
 - `QUESTION: <spec>`, followed by the question, the options, and the default it recommends. It then waits for your answer and carries on from the same step.
 - `FAILED: <spec>`, followed by the step it reached and the reason it cannot go on.
+
+The hand-back is the child's result, so it travels the way its agent returns a child's result to you. A child your agent runs as a subtask with a tool that ends it, such as IBM Bob's `end_subtask`, hands back by calling that tool with the whole hand-back as its summary. A subtask that only ends its turn with a message never returns to you, and the run hangs waiting for it, so the child prompt must say this.
 
 ## What counts as a genuine open question
 

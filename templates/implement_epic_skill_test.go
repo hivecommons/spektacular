@@ -535,3 +535,24 @@ func TestImplementEpicSkillGroundsTheHeadlessRuleInTheProbeOutcome(t *testing.T)
 		require.NotContainsf(t, skill, old, "the retired headless wording %q must be gone", old)
 	}
 }
+
+// A child's hand-back must travel the way its agent returns a child's result:
+// a Bob subtask returns to its parent only through end_subtask, so a child that
+// just ends its turn with a message hangs the run (#92). The orchestrator runs
+// children one at a time when its agent cannot run them side by side.
+func TestImplementEpicSkillHandsBackThroughTheAgentsResultChannel(t *testing.T) {
+	skill := installedImplementEpicSkill(t)
+
+	contract := flat(section(t, skill, "## The hand-back contract"))
+	requirePhrases(t, "The hand-back contract", contract,
+		"The hand-back is the child's result, so it travels the way its agent returns a child's result to you.",
+		"A child your agent runs as a subtask with a tool that ends it, such as IBM Bob's `end_subtask`, hands back by calling that tool with the whole hand-back as its summary.",
+		"A subtask that only ends its turn with a message never returns to you, and the run hangs waiting for it, so the child prompt must say this.",
+	)
+
+	loop := flat(section(t, skill, "# Step 3: The loop"))
+	requirePhrases(t, "The loop", loop,
+		"If your agent runs only one child at a time",
+		"start the ready specs one after another instead. Nothing else in the loop changes.",
+	)
+}
