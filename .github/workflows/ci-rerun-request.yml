@@ -1,0 +1,23 @@
+name: CI rerun request
+
+# The hive asks for a re-run of failed CI jobs with a repository_dispatch event,
+# because its GitHub App may only read Actions. Every check is in the reusable
+# workflow. This file has to be here: the token that may re-run this
+# repository's jobs exists only inside a workflow running in it. To bump it, set
+# the sha to a newer commit of hivecommons/infra main; nothing else changes.
+on:
+  repository_dispatch:
+    types: [hive.ci-rerun.v1]
+
+permissions: {}
+
+jobs:
+  rerun:
+    permissions:
+      actions: write
+      pull-requests: read
+    uses: hivecommons/infra/.github/workflows/reusable-ci-rerun-request.yml@445fd0316f4d0ac18f7897d16b0457c616ba9f1a # main
+    with:
+      pr: ${{ github.event.client_payload.pr }}
+      head_sha: ${{ github.event.client_payload.head_sha }}
+      run_id: ${{ github.event.client_payload.run_id }}
