@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 892 362" width="892" height="362" role="img" aria-label="A simple bug fix is approved straight away. A bug that changes behaviour, or a change with no spec, gets needs-spec. A change that arrives with a spec goes to spec review, which ends in approved-direction, needs-plan or needs-design. Anything not for Spektacular is closed.">
+<title>A simple bug fix is approved straight away. A bug that changes behaviour, or a change with no spec, gets needs-spec. A change that arrives with a spec goes to spec review, which ends in approved-direction, needs-plan or needs-design. Anything not for Spektacular is closed.</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.d-t{font-size:13px;font-weight:600}
+.d-s,.d-l{font-size:11px}
+.d-l{font-weight:500}
+.d-row,.d-m,.d-s.ok,.d-s.warn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.d-row{font-size:10.5px;letter-spacing:.08em}
+.d-m{font-size:11.5px}
+.d-s.ok,.d-s.warn{font-size:10.5px}
+.d-a.dashed{stroke-dasharray:5 4}
+.bg{fill:#ffffff}
+.d-box{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1.2}
+.d-gate{fill:#f3effe;stroke:#6d28d9;stroke-width:1.6}
+.d-okbox{fill:rgba(26,127,55,.10);stroke:#1a7f37;stroke-width:1.2}
+.d-warnbox{fill:rgba(154,103,0,.10);stroke:#9a6700;stroke-width:1.2}
+.d-dash{fill:none;stroke:#9a6700;stroke-width:1.2;stroke-dasharray:5 4}
+.d-t{fill:#1f2328}
+.d-s,.d-row,.d-l{fill:#59636e}
+.d-l.ok,.d-m.ok,.d-s.ok{fill:#1a7f37}
+.d-l.warn,.d-m.warn,.d-s.warn{fill:#9a6700}
+.d-l.accent{fill:#6d28d9}
+.d-a{fill:none;stroke:#59636e;stroke-width:1.5}
+.d-a.ok{stroke:#1a7f37}
+.d-a.warn{stroke:#9a6700}
+.m-muted{fill:#59636e}
+.m-ok{fill:#1a7f37}
+.m-warn{fill:#9a6700}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117}
+.d-box{fill:#161b22;stroke:#30363d;stroke-width:1.2}
+.d-gate{fill:#1a1033;stroke:#a78bfa;stroke-width:1.6}
+.d-okbox{fill:rgba(63,185,80,.14);stroke:#3fb950;stroke-width:1.2}
+.d-warnbox{fill:rgba(210,153,34,.15);stroke:#d29922;stroke-width:1.2}
+.d-dash{fill:none;stroke:#d29922;stroke-width:1.2;stroke-dasharray:5 4}
+.d-t{fill:#e6edf3}
+.d-s,.d-row,.d-l{fill:#8b949e}
+.d-l.ok,.d-m.ok,.d-s.ok{fill:#3fb950}
+.d-l.warn,.d-m.warn,.d-s.warn{fill:#d29922}
+.d-l.accent{fill:#a78bfa}
+.d-a{fill:none;stroke:#8b949e;stroke-width:1.5}
+.d-a.ok{stroke:#3fb950}
+.d-a.warn{stroke:#d29922}
+.m-muted{fill:#8b949e}
+.m-ok{fill:#3fb950}
+.m-warn{fill:#d29922}}
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-muted" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="ah-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-ok" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="ah-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-warn" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="bg" x="-16" y="-16" width="892" height="362" rx="10"/>
+              <rect class="d-box" x="20" y="155" width="130" height="50" rx="8"/>
+              <text class="d-t" x="85" y="185" text-anchor="middle">New issue</text>
+
+              <path class="d-a" d="M150,180 H190 V62 H226" marker-end="url(#ah)"/>
+              <path class="d-a" d="M190,180 H226" marker-end="url(#ah)"/>
+              <path class="d-a" d="M190,180 V298 H226" marker-end="url(#ah)"/>
+
+              <rect class="d-box" x="230" y="40" width="140" height="44" rx="8"/>
+              <text class="d-t" x="300" y="67" text-anchor="middle">Bug</text>
+              <rect class="d-box" x="230" y="158" width="140" height="44" rx="8"/>
+              <text class="d-t" x="300" y="185" text-anchor="middle">Change</text>
+              <rect class="d-box" x="230" y="276" width="140" height="44" rx="8"/>
+              <text class="d-t" x="300" y="303" text-anchor="middle">Not for Spektacular</text>
+
+              <path class="d-a ok" d="M370,62 H410 V37 H536" marker-end="url(#ah-ok)"/>
+              <text class="d-l" x="473" y="31" text-anchor="middle">simple fix</text>
+              <path class="d-a warn" d="M410,62 V87 H536" marker-end="url(#ah-warn)"/>
+              <text class="d-l" x="473" y="81" text-anchor="middle">changes behaviour</text>
+
+              <path class="d-a" d="M370,180 H410 V160 H536" marker-end="url(#ah)"/>
+              <text class="d-l" x="473" y="154" text-anchor="middle">has a spec</text>
+              <path class="d-a warn" d="M410,180 V220 H536" marker-end="url(#ah-warn)"/>
+              <text class="d-l" x="473" y="214" text-anchor="middle">no spec</text>
+
+              <path class="d-a" d="M370,298 H536" marker-end="url(#ah)"/>
+
+              <rect class="d-okbox" x="540" y="22" width="300" height="30" rx="15"/>
+              <text class="d-m ok" x="690" y="41" text-anchor="middle">approved-direction</text>
+              <rect class="d-warnbox" x="540" y="72" width="300" height="30" rx="15"/>
+              <text class="d-m warn" x="690" y="91" text-anchor="middle">needs-spec</text>
+
+              <rect class="d-box" x="540" y="135" width="300" height="50" rx="8"/>
+              <text class="d-t" x="690" y="157" text-anchor="middle">Spec review</text>
+              <text class="d-s" x="690" y="175" text-anchor="middle">approved-direction, needs-plan or needs-design</text>
+              <rect class="d-warnbox" x="540" y="205" width="300" height="30" rx="15"/>
+              <text class="d-m warn" x="690" y="224" text-anchor="middle">needs-spec</text>
+
+              <rect class="d-box" x="540" y="283" width="300" height="30" rx="15"/>
+              <text class="d-s" x="690" y="302" text-anchor="middle">closed, with the reason</text>
+            
+</svg>

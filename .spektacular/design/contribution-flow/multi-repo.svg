@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 852 282" width="852" height="282" role="img" aria-label="Issue 123 lives in hivecommons/spektacular, holds the spec and is labelled approved-direction. A PR in spektacular and a PR in spektacular-website both reference it.">
+<title>Issue 123 lives in hivecommons/spektacular, holds the spec and is labelled approved-direction. A PR in spektacular and a PR in spektacular-website both reference it.</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.d-t{font-size:13px;font-weight:600}
+.d-s,.d-l{font-size:11px}
+.d-l{font-weight:500}
+.d-row,.d-m,.d-s.ok,.d-s.warn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.d-row{font-size:10.5px;letter-spacing:.08em}
+.d-m{font-size:11.5px}
+.d-s.ok,.d-s.warn{font-size:10.5px}
+.d-a.dashed{stroke-dasharray:5 4}
+.bg{fill:#ffffff}
+.d-box{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1.2}
+.d-gate{fill:#f3effe;stroke:#6d28d9;stroke-width:1.6}
+.d-okbox{fill:rgba(26,127,55,.10);stroke:#1a7f37;stroke-width:1.2}
+.d-warnbox{fill:rgba(154,103,0,.10);stroke:#9a6700;stroke-width:1.2}
+.d-dash{fill:none;stroke:#9a6700;stroke-width:1.2;stroke-dasharray:5 4}
+.d-t{fill:#1f2328}
+.d-s,.d-row,.d-l{fill:#59636e}
+.d-l.ok,.d-m.ok,.d-s.ok{fill:#1a7f37}
+.d-l.warn,.d-m.warn,.d-s.warn{fill:#9a6700}
+.d-l.accent{fill:#6d28d9}
+.d-a{fill:none;stroke:#59636e;stroke-width:1.5}
+.d-a.ok{stroke:#1a7f37}
+.d-a.warn{stroke:#9a6700}
+.m-muted{fill:#59636e}
+.m-ok{fill:#1a7f37}
+.m-warn{fill:#9a6700}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117}
+.d-box{fill:#161b22;stroke:#30363d;stroke-width:1.2}
+.d-gate{fill:#1a1033;stroke:#a78bfa;stroke-width:1.6}
+.d-okbox{fill:rgba(63,185,80,.14);stroke:#3fb950;stroke-width:1.2}
+.d-warnbox{fill:rgba(210,153,34,.15);stroke:#d29922;stroke-width:1.2}
+.d-dash{fill:none;stroke:#d29922;stroke-width:1.2;stroke-dasharray:5 4}
+.d-t{fill:#e6edf3}
+.d-s,.d-row,.d-l{fill:#8b949e}
+.d-l.ok,.d-m.ok,.d-s.ok{fill:#3fb950}
+.d-l.warn,.d-m.warn,.d-s.warn{fill:#d29922}
+.d-l.accent{fill:#a78bfa}
+.d-a{fill:none;stroke:#8b949e;stroke-width:1.5}
+.d-a.ok{stroke:#3fb950}
+.d-a.warn{stroke:#d29922}
+.m-muted{fill:#8b949e}
+.m-ok{fill:#3fb950}
+.m-warn{fill:#d29922}}
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-muted" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="ah-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-ok" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="ah-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-warn" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="bg" x="-16" y="-16" width="852" height="282" rx="10"/>
+              <rect class="d-gate" x="260" y="20" width="300" height="74" rx="8"/>
+              <text class="d-t" x="410" y="44" text-anchor="middle">hivecommons/spektacular</text>
+              <text class="d-s" x="410" y="62" text-anchor="middle">Issue #123, holds the spec</text>
+              <text class="d-s ok" x="410" y="80" text-anchor="middle">approved-direction</text>
+
+              <path class="d-a" d="M240,170 V132 H390 V98" marker-end="url(#ah)"/>
+              <path class="d-a" d="M580,170 V132 H430 V98" marker-end="url(#ah)"/>
+              <text class="d-l accent" x="248" y="155">Refs hivecommons/spektacular#123</text>
+              <text class="d-l accent" x="572" y="155" text-anchor="end">Refs hivecommons/spektacular#123</text>
+
+              <rect class="d-box" x="120" y="170" width="240" height="56" rx="8"/>
+              <text class="d-t" x="240" y="194" text-anchor="middle">PR in spektacular</text>
+              <text class="d-s" x="240" y="212" text-anchor="middle">the CLI change</text>
+              <rect class="d-box" x="460" y="170" width="240" height="56" rx="8"/>
+              <text class="d-t" x="580" y="194" text-anchor="middle">PR in spektacular-website</text>
+              <text class="d-s" x="580" y="212" text-anchor="middle">the docs for it</text>
+            
+</svg>

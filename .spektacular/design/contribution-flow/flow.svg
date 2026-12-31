@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 952 302" width="952" height="302" role="img" aria-label="Anyone opens an issue in the main repo. An OWNERS approver triages and reviews it: approved-direction lets building start; needs-spec, needs-plan, needs-design or comments send it back to the contributor; close ends it. Approved work gets one PR in each repo it touches, merged by Prow as today.">
+<title>Anyone opens an issue in the main repo. An OWNERS approver triages and reviews it: approved-direction lets building start; needs-spec, needs-plan, needs-design or comments send it back to the contributor; close ends it. Approved work gets one PR in each repo it touches, merged by Prow as today.</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.d-t{font-size:13px;font-weight:600}
+.d-s,.d-l{font-size:11px}
+.d-l{font-weight:500}
+.d-row,.d-m,.d-s.ok,.d-s.warn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.d-row{font-size:10.5px;letter-spacing:.08em}
+.d-m{font-size:11.5px}
+.d-s.ok,.d-s.warn{font-size:10.5px}
+.d-a.dashed{stroke-dasharray:5 4}
+.bg{fill:#ffffff}
+.d-box{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1.2}
+.d-gate{fill:#f3effe;stroke:#6d28d9;stroke-width:1.6}
+.d-okbox{fill:rgba(26,127,55,.10);stroke:#1a7f37;stroke-width:1.2}
+.d-warnbox{fill:rgba(154,103,0,.10);stroke:#9a6700;stroke-width:1.2}
+.d-dash{fill:none;stroke:#9a6700;stroke-width:1.2;stroke-dasharray:5 4}
+.d-t{fill:#1f2328}
+.d-s,.d-row,.d-l{fill:#59636e}
+.d-l.ok,.d-m.ok,.d-s.ok{fill:#1a7f37}
+.d-l.warn,.d-m.warn,.d-s.warn{fill:#9a6700}
+.d-l.accent{fill:#6d28d9}
+.d-a{fill:none;stroke:#59636e;stroke-width:1.5}
+.d-a.ok{stroke:#1a7f37}
+.d-a.warn{stroke:#9a6700}
+.m-muted{fill:#59636e}
+.m-ok{fill:#1a7f37}
+.m-warn{fill:#9a6700}
+@media (prefers-color-scheme: dark){
+.bg{fill:#0d1117}
+.d-box{fill:#161b22;stroke:#30363d;stroke-width:1.2}
+.d-gate{fill:#1a1033;stroke:#a78bfa;stroke-width:1.6}
+.d-okbox{fill:rgba(63,185,80,.14);stroke:#3fb950;stroke-width:1.2}
+.d-warnbox{fill:rgba(210,153,34,.15);stroke:#d29922;stroke-width:1.2}
+.d-dash{fill:none;stroke:#d29922;stroke-width:1.2;stroke-dasharray:5 4}
+.d-t{fill:#e6edf3}
+.d-s,.d-row,.d-l{fill:#8b949e}
+.d-l.ok,.d-m.ok,.d-s.ok{fill:#3fb950}
+.d-l.warn,.d-m.warn,.d-s.warn{fill:#d29922}
+.d-l.accent{fill:#a78bfa}
+.d-a{fill:none;stroke:#8b949e;stroke-width:1.5}
+.d-a.ok{stroke:#3fb950}
+.d-a.warn{stroke:#d29922}
+.m-muted{fill:#8b949e}
+.m-ok{fill:#3fb950}
+.m-warn{fill:#d29922}}
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-muted" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="ah-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-ok" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="ah-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-warn" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="bg" x="-16" y="-16" width="952" height="302" rx="10"/>
+          <rect class="d-box" x="20" y="46" width="130" height="64" rx="8"/>
+          <text class="d-t" x="85" y="73" text-anchor="middle">1 · Open an issue</text>
+          <text class="d-s" x="85" y="92" text-anchor="middle">in the main repo</text>
+
+          <path class="d-a" d="M150,78 H266" marker-end="url(#ah)"/>
+          <text class="d-l" x="208" y="68" text-anchor="middle">bug, idea or spec</text>
+
+          <rect class="d-gate" x="270" y="46" width="130" height="64" rx="8"/>
+          <text class="d-t" x="335" y="73" text-anchor="middle">2 · Triage</text>
+          <text class="d-s" x="335" y="92" text-anchor="middle">OWNERS approver</text>
+
+          <path class="d-a ok" d="M400,78 H516" marker-end="url(#ah-ok)"/>
+          <text class="d-l ok" x="458" y="68" text-anchor="middle">approved-direction</text>
+
+          <rect class="d-box" x="520" y="46" width="130" height="64" rx="8"/>
+          <text class="d-t" x="585" y="73" text-anchor="middle">3 · Build</text>
+          <text class="d-s" x="585" y="92" text-anchor="middle">a PR per repo touched</text>
+
+          <path class="d-a" d="M650,78 H766" marker-end="url(#ah)"/>
+          <text class="d-l" x="708" y="68" text-anchor="middle">Refs the issue</text>
+
+          <rect class="d-box" x="770" y="46" width="130" height="64" rx="8"/>
+          <text class="d-t" x="835" y="73" text-anchor="middle">4 · Merge</text>
+          <text class="d-s" x="835" y="92" text-anchor="middle">Prow, as today</text>
+
+          <path class="d-a" d="M290,110 V150 H85 V186" marker-end="url(#ah)"/>
+          <text class="d-l" x="190" y="143" text-anchor="middle">close</text>
+          <rect class="d-box" x="20" y="190" width="130" height="60" rx="8"/>
+          <text class="d-t" x="85" y="215" text-anchor="middle">Closed</text>
+          <text class="d-s" x="85" y="233" text-anchor="middle">with the reason</text>
+
+          <path class="d-a warn" d="M350,110 V186" marker-end="url(#ah-warn)"/>
+          <path class="d-a warn" d="M385,190 V114" marker-end="url(#ah-warn)"/>
+          <text class="d-l warn" x="397" y="150">needs-spec · needs-plan · needs-design · comments</text>
+          <rect class="d-box" x="320" y="190" width="280" height="60" rx="8"/>
+          <text class="d-t" x="460" y="215" text-anchor="middle">Contributor responds</text>
+          <text class="d-s" x="460" y="233" text-anchor="middle">adds the spec, plan, design or changes</text>
+        
+</svg>
