@@ -4,8 +4,9 @@ Every harbor suite renders into tests/harbor/.build/, copies the shared
 helpers (tests/harbor/shared/*.py, metrics.py among them) into its rendered
 tests directory and writes build.json there through the Makefile's
 `write_build_info` macro. Its test.sh runs pytest with JUnit XML, writes the
-reward from pytest's exit status alone, and only then runs the recorder,
-ignoring its failure. Its image installs python3 so the recorder can run.
+reward from pytest's exit status alone, then the fractional score
+(write_reward.py, which the Makefile also copies in), and only then runs the
+recorder, ignoring its failure. Its image installs python3 so the recorder can run.
 
 Everything here only reads the Makefile, each suite's tests/test.sh and its
 environment/Dockerfile as text, against hand-written expectations per suite.
@@ -36,6 +37,15 @@ REWARD_BLOCK = [
     "echo 1 > /logs/verifier/reward.txt",
     "else",
     "echo 0 > /logs/verifier/reward.txt",
+    "fi",
+]
+SCORER_CP = "cp $(HARBOR_SCORER)"
+STALE_SCORE = "rm -f /logs/verifier/reward.json"
+SCORER_BLOCK = [
+    "if [ -f /tests/write_reward.py ]; then",
+    "python3 /tests/write_reward.py \\",
+    "/logs/verifier/junit.xml /logs/verifier/reward.json \\",
+    "|| rm -f /logs/verifier/reward.json",
     "fi",
 ]
 
@@ -155,6 +165,12 @@ def test_render_target_copies_shared_helpers(suite):
 
 
 @pytest.mark.parametrize("suite", sorted(SUITES))
+def test_render_target_copies_the_scorer(suite):
+    target, tests_dir, _ = SUITES[suite]
+    assert f"{SCORER_CP} {tests_dir}/write_reward.py" in recipe(target)
+
+
+@pytest.mark.parametrize("suite", sorted(SUITES))
 def test_render_target_writes_build_info_for_its_suite(suite):
     target, tests_dir, scenario = SUITES[suite]
     cmds = recipe(target)
@@ -206,8 +222,9 @@ def test_shared_copy_is_never_recursive():
         assert "shared/tests" not in line, line
 
 
-# Acceptance 2: the reward is 1 exactly when every check passes, and the
-# recorder runs only after it, with its failure ignored.
+# Acceptance 2: the reward is 1 exactly when every check passes, the
+# fractional score follows it, and the recorder runs only after both, with
+# its failure ignored.
 
 
 def script_lines(suite):
@@ -243,8 +260,15 @@ def test_recorder_is_last_and_after_the_reward(suite):
     cmds = [c for _, c in commands(suite)]
     at = next(i for i, c in enumerate(cmds) if re.match(r"pytest\b", c))
     after_block = cmds[at + 1 + len(REWARD_BLOCK):]
-    assert after_block == [RECORDER]
+    assert after_block == SCORER_BLOCK + [RECORDER]
     assert cmds.count(RECORDER) == 1
+
+
+@pytest.mark.parametrize("suite", sorted(SUITES))
+def test_stale_score_is_removed_before_pytest(suite):
+    cmds = [c for _, c in commands(suite)]
+    at = next(i for i, c in enumerate(cmds) if re.match(r"pytest\b", c))
+    assert cmds[at - 1] == STALE_SCORE
 
 
 @pytest.mark.parametrize("suite", sorted(SUITES))

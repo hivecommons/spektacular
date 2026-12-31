@@ -3,10 +3,21 @@ VERSION := dev
 
 HARBOR_AUTH := CLAUDE_CODE_OAUTH_TOKEN=$$(python3 -c "import json; print(json.load(open('$$HOME/.claude/.credentials.json'))['claudeAiOauth']['accessToken'])")
 HARBOR_MODEL := claude-sonnet-5-5
+# Runs of each suite per harbor job. Agent runs fail at random, so one run does
+# not say how often a suite passes: e.g. `make harbor-test-spec HARBOR_ATTEMPTS=5`,
+# then read the pass rate and pass^k from the report printed after the run.
+HARBOR_ATTEMPTS ?= 1
 # Installing the agent in a fresh container (apt packages, then the agent
 # itself) takes two to four minutes against harbor's 360-second default, so a
 # slow mirror fails a run before the agent starts. Double the allowance.
-HARBOR_RUN_FLAGS := --agent-setup-timeout-multiplier 2
+# -k runs HARBOR_ATTEMPTS trials of the suite in the one job.
+HARBOR_RUN_FLAGS = --agent-setup-timeout-multiplier 2 -k $(HARBOR_ATTEMPTS)
+# Turns a verifier's JUnit XML into harbor's reward.json, a score out of 1 by
+# the fraction of checks passed. Every render target copies it into its tests.
+HARBOR_SCORER := tests/harbor/scoring/write_reward.py
+# Summarises score, pass rate, pass^k and cost for the newest job under
+# tests/harbor/jobs; printed after every harbor-test-* run.
+HARBOR_REPORT := -python3 tests/harbor/scoring/report.py $$(ls -td tests/harbor/jobs/*/ | head -1)
 
 # How harbor runs each agent, for targets that take AGENT. Like Claude, Bob
 # signs in with the login on this machine: tests/harbor/agents/bob_agent.py
@@ -38,7 +49,7 @@ printf '{"suite": "%s", "scenario": %s, "agent": "%s", "spektacular_version": "%
 	> $(1)/build.json
 endef
 
-.PHONY: build test e2e lint clean install install-local cross harbor-install harbor-report harbor-test harbor-test-plan harbor-test-spec harbor-test-spec-claude harbor-test-spec-codex _harbor-test-spec harbor-test-implement harbor-test-repo harbor-test-repo-one-at-a-time harbor-test-repo-delegated _harbor-test-repo harbor-test-epic harbor-test-epic-claude harbor-test-epic-codex harbor-test-epic-bob _harbor-test-epic harbor-test-plan-claude harbor-test-plan-codex harbor-test-plan-bob _harbor-test-plan harbor-test-implement-epic harbor-test-implement-epic-claude harbor-test-implement-epic-codex harbor-test-implement-epic-bob harbor-test-implement-epic-bob-unlimited _harbor-test-implement-epic harbor-test-standing-rules harbor-test-standing-rules-claude harbor-test-standing-rules-codex harbor-test-standing-rules-bob _harbor-test-standing-rules harbor-test-goal-check harbor-test-goal-check-claude harbor-test-goal-check-codex harbor-test-goal-check-bob _harbor-test-goal-check harbor-test-background-child _harbor-test-background-child
+.PHONY: build test e2e lint clean install install-local cross harbor-install harbor-report harbor-test harbor-test-plan harbor-test-spec harbor-test-spec-claude harbor-test-spec-codex _harbor-test-spec harbor-test-implement harbor-test-repo harbor-test-repo-one-at-a-time harbor-test-repo-delegated _harbor-test-repo harbor-test-epic harbor-test-epic-claude harbor-test-epic-codex harbor-test-epic-bob _harbor-test-epic harbor-test-plan-claude harbor-test-plan-codex harbor-test-plan-bob _harbor-test-plan harbor-test-implement-epic harbor-test-implement-epic-claude harbor-test-implement-epic-codex harbor-test-implement-epic-bob harbor-test-implement-epic-bob-unlimited _harbor-test-implement-epic harbor-test-standing-rules harbor-test-standing-rules-claude harbor-test-standing-rules-codex harbor-test-standing-rules-bob _harbor-test-standing-rules harbor-test-goal-check harbor-test-goal-check-claude harbor-test-goal-check-codex harbor-test-goal-check-bob _harbor-test-goal-check harbor-test-background-child _harbor-test-background-child harbor-score-report harbor-scoring-test
 
 build:
 	go build -ldflags "-X github.com/hivecommons/spektacular/cmd.version=$(VERSION)" -o ./bin/$(BINARY) .
@@ -118,6 +129,7 @@ _harbor-test-spec:
 	cp tests/harbor/spec-workflow/tests/test.sh tests/harbor/.build/spec-workflow-$(AGENT)/tests/test.sh
 	cp tests/harbor/spec-workflow/tests/test_spec_workflow.py tests/harbor/.build/spec-workflow-$(AGENT)/tests/test_spec_workflow.py
 	cp tests/harbor/shared/*.py tests/harbor/.build/spec-workflow-$(AGENT)/tests/
+	cp $(HARBOR_SCORER) tests/harbor/.build/spec-workflow-$(AGENT)/tests/write_reward.py
 	$(call write_build_info,tests/harbor/.build/spec-workflow-$(AGENT)/tests,spec-workflow,)
 	sed -e 's|{{agent}}|$(AGENT)|g' -e 's|{{spek_new}}|$(SPEK_NEW)|g' \
 		tests/harbor/spec-workflow/instruction.md \
@@ -126,6 +138,9 @@ _harbor-test-spec:
 	@echo ""
 	@echo "=== Test Results ==="
 	@cat $$(ls -td tests/harbor/jobs/*/spec-workflow-$(AGENT)__*/verifier/test-stdout.txt 2>/dev/null | head -1)
+	@echo ""
+	@echo "=== Score, cost and pass rate ==="
+	$(HARBOR_REPORT)
 
 harbor-test-repo: harbor-test-repo-one-at-a-time
 
@@ -154,6 +169,7 @@ _harbor-test-repo:
 	cp tests/harbor/repo-workflow/tests/test_repo_workflow.py tests/harbor/.build/repo-workflow-$(SCENARIO)/tests/test_repo_workflow.py
 	echo $(SCENARIO) > tests/harbor/.build/repo-workflow-$(SCENARIO)/tests/scenario
 	cp tests/harbor/shared/*.py tests/harbor/.build/repo-workflow-$(SCENARIO)/tests/
+	cp $(HARBOR_SCORER) tests/harbor/.build/repo-workflow-$(SCENARIO)/tests/write_reward.py
 	$(call write_build_info,tests/harbor/.build/repo-workflow-$(SCENARIO)/tests,repo-workflow,$(SCENARIO))
 	SCENARIO_BODY=$$(cat tests/harbor/repo-workflow/scenario-$(SCENARIO).md); \
 	awk -v scenario="$$SCENARIO_BODY" -v agent="$(AGENT)" -v skill="$(SKILL)" \
@@ -165,6 +181,9 @@ _harbor-test-repo:
 	@echo ""
 	@echo "=== Test Results ==="
 	@cat $$(ls -td tests/harbor/jobs/*/repo-workflow-$(SCENARIO)__*/verifier/test-stdout.txt 2>/dev/null | head -1)
+	@echo ""
+	@echo "=== Score, cost and pass rate ==="
+	$(HARBOR_REPORT)
 
 harbor-test-plan: harbor-test-plan-claude
 
@@ -190,6 +209,7 @@ _harbor-test-plan:
 	cp -r tests/harbor/plan-workflow/environment tests/harbor/plan-workflow/solution tests/harbor/plan-workflow/tests \
 		tests/harbor/plan-workflow/task.toml tests/harbor/.build/plan-workflow-$(AGENT)/
 	cp tests/harbor/shared/*.py tests/harbor/.build/plan-workflow-$(AGENT)/tests/
+	cp $(HARBOR_SCORER) tests/harbor/.build/plan-workflow-$(AGENT)/tests/write_reward.py
 	$(call write_build_info,tests/harbor/.build/plan-workflow-$(AGENT)/tests,plan-workflow,)
 	@if [ -f $(AGENT_ARTIFACTS) ]; then cat $(AGENT_ARTIFACTS) >> tests/harbor/.build/plan-workflow-$(AGENT)/task.toml; fi
 	GOOS=linux GOARCH=amd64 go build -o tests/harbor/.build/plan-workflow-$(AGENT)/environment/spektacular .
@@ -200,6 +220,9 @@ _harbor-test-plan:
 	@echo ""
 	@echo "=== Test Results ==="
 	@cat $$(ls -td tests/harbor/jobs/*/plan-workflow-$(AGENT)__*/verifier/test-stdout.txt 2>/dev/null | head -1)
+	@echo ""
+	@echo "=== Score, cost and pass rate ==="
+	$(HARBOR_REPORT)
 
 # Renders tests/harbor/implement-workflow into
 # tests/harbor/.build/implement-workflow-claude, with the shared helpers and
@@ -213,12 +236,16 @@ harbor-test-implement:
 		tests/harbor/implement-workflow/task.toml tests/harbor/implement-workflow/instruction.md \
 		tests/harbor/.build/implement-workflow-$(AGENT)/
 	cp tests/harbor/shared/*.py tests/harbor/.build/implement-workflow-$(AGENT)/tests/
+	cp $(HARBOR_SCORER) tests/harbor/.build/implement-workflow-$(AGENT)/tests/write_reward.py
 	$(call write_build_info,tests/harbor/.build/implement-workflow-$(AGENT)/tests,implement-workflow,)
 	GOOS=linux GOARCH=amd64 go build -o tests/harbor/.build/implement-workflow-$(AGENT)/environment/spektacular .
 	$(HARBOR_AUTH) harbor run $(HARBOR_RUN_FLAGS) -p tests/harbor/.build/implement-workflow-$(AGENT) -a claude-code -m $(HARBOR_MODEL) -o tests/harbor/jobs
 	@echo ""
 	@echo "=== Test Results ==="
 	@cat $$(ls -td tests/harbor/jobs/*/implement-workflow-$(AGENT)__*/verifier/test-stdout.txt 2>/dev/null | head -1)
+	@echo ""
+	@echo "=== Score, cost and pass rate ==="
+	$(HARBOR_REPORT)
 
 harbor-test-epic: harbor-test-epic-claude
 
@@ -244,6 +271,7 @@ _harbor-test-epic:
 	cp -r tests/harbor/epic-workflow/environment tests/harbor/epic-workflow/tests \
 		tests/harbor/epic-workflow/task.toml tests/harbor/.build/epic-workflow-$(AGENT)/
 	cp tests/harbor/shared/*.py tests/harbor/.build/epic-workflow-$(AGENT)/tests/
+	cp $(HARBOR_SCORER) tests/harbor/.build/epic-workflow-$(AGENT)/tests/write_reward.py
 	$(call write_build_info,tests/harbor/.build/epic-workflow-$(AGENT)/tests,epic-workflow,)
 	@if [ -f $(AGENT_ARTIFACTS) ]; then cat $(AGENT_ARTIFACTS) >> tests/harbor/.build/epic-workflow-$(AGENT)/task.toml; fi
 	GOOS=linux GOARCH=amd64 go build -o tests/harbor/.build/epic-workflow-$(AGENT)/environment/spektacular .
@@ -254,6 +282,9 @@ _harbor-test-epic:
 	@echo ""
 	@echo "=== Test Results ==="
 	@cat $$(ls -td tests/harbor/jobs/*/epic-workflow-$(AGENT)__*/verifier/test-stdout.txt 2>/dev/null | head -1)
+	@echo ""
+	@echo "=== Score, cost and pass rate ==="
+	$(HARBOR_REPORT)
 
 harbor-test-standing-rules: harbor-test-standing-rules-claude
 
@@ -285,6 +316,7 @@ _harbor-test-standing-rules:
 	cp tests/harbor/standing-rules/tests/test.sh tests/harbor/standing-rules/tests/test_standing_rules.py \
 		tests/harbor/.build/standing-rules-$(AGENT)/tests/
 	cp tests/harbor/shared/*.py tests/harbor/.build/standing-rules-$(AGENT)/tests/
+	cp $(HARBOR_SCORER) tests/harbor/.build/standing-rules-$(AGENT)/tests/write_reward.py
 	$(call write_build_info,tests/harbor/.build/standing-rules-$(AGENT)/tests,standing-rules,)
 	@if [ -f $(AGENT_ARTIFACTS) ]; then cat $(AGENT_ARTIFACTS) >> tests/harbor/.build/standing-rules-$(AGENT)/task.toml; fi
 	GOOS=linux GOARCH=amd64 go build -o tests/harbor/.build/standing-rules-$(AGENT)/environment/spektacular .
@@ -296,6 +328,9 @@ _harbor-test-standing-rules:
 	@echo ""
 	@echo "=== Test Results ==="
 	@cat $$(ls -td tests/harbor/jobs/*/standing-rules-$(AGENT)__*/verifier/test-stdout.txt 2>/dev/null | head -1)
+	@echo ""
+	@echo "=== Score, cost and pass rate ==="
+	$(HARBOR_REPORT)
 
 # The background-child probe: one background child that sleeps for fifteen
 # minutes, to learn whether a headless Claude run lets it outlive ten minutes
@@ -317,12 +352,16 @@ _harbor-test-background-child:
 	cp tests/harbor/background-child/tests/test.sh tests/harbor/background-child/tests/test_background_child.py \
 		tests/harbor/.build/background-child-$(AGENT)/tests/
 	cp tests/harbor/shared/*.py tests/harbor/.build/background-child-$(AGENT)/tests/
+	cp $(HARBOR_SCORER) tests/harbor/.build/background-child-$(AGENT)/tests/write_reward.py
 	$(call write_build_info,tests/harbor/.build/background-child-$(AGENT)/tests,background-child,)
 	@if [ -f $(AGENT_ARTIFACTS) ]; then cat $(AGENT_ARTIFACTS) >> tests/harbor/.build/background-child-$(AGENT)/task.toml; fi
 	$(HARBOR_AUTH_$(AGENT)) harbor run $(HARBOR_RUN_FLAGS) -p tests/harbor/.build/background-child-$(AGENT) $(HARBOR_ARGS_$(AGENT)) -o tests/harbor/jobs
 	@echo ""
 	@echo "=== Test Results ==="
 	@cat $$(ls -td tests/harbor/jobs/*/background-child-$(AGENT)__*/verifier/test-stdout.txt 2>/dev/null | head -1)
+	@echo ""
+	@echo "=== Score, cost and pass rate ==="
+	$(HARBOR_REPORT)
 
 harbor-test-implement-epic: harbor-test-implement-epic-claude
 
@@ -359,6 +398,7 @@ _harbor-test-implement-epic:
 	cp -r tests/harbor/implement-epic-workflow/environment tests/harbor/implement-epic-workflow/solution \
 		tests/harbor/implement-epic-workflow/tests tests/harbor/implement-epic-workflow/task.toml $(IMPLEMENT_EPIC_BUILD)/
 	cp tests/harbor/shared/*.py $(IMPLEMENT_EPIC_BUILD)/tests/
+	cp $(HARBOR_SCORER) $(IMPLEMENT_EPIC_BUILD)/tests/write_reward.py
 	$(call write_build_info,$(IMPLEMENT_EPIC_BUILD)/tests,implement-epic-workflow,$(patsubst -%,%,$(VARIANT)))
 	@if [ -f $(AGENT_ARTIFACTS) ]; then cat $(AGENT_ARTIFACTS) >> $(IMPLEMENT_EPIC_BUILD)/task.toml; fi
 	GOOS=linux GOARCH=amd64 go build -o $(IMPLEMENT_EPIC_BUILD)/environment/spektacular .
@@ -369,6 +409,9 @@ _harbor-test-implement-epic:
 	@echo ""
 	@echo "=== Test Results ==="
 	@cat $$(ls -td tests/harbor/jobs/*/$$(echo implement-epic-workflow-$(AGENT)$(VARIANT) | cut -c1-32)__*/verifier/test-stdout.txt 2>/dev/null | head -1)
+	@echo ""
+	@echo "=== Score, cost and pass rate ==="
+	$(HARBOR_REPORT)
 
 # The goal-check suite: an implement run resumed at check_goal for one task whose
 # README criterion is missing while its tests pass (SCENARIO=unmet, the
@@ -402,6 +445,7 @@ _harbor-test-goal-check:
 		tests/harbor/goal-check-workflow/task.toml $(GOAL_CHECK_BUILD)/
 	cp tests/harbor/goal-check-workflow/tests/test.sh tests/harbor/goal-check-workflow/tests/test_goal_check.py $(GOAL_CHECK_BUILD)/tests/
 	cp tests/harbor/shared/*.py $(GOAL_CHECK_BUILD)/tests/
+	cp $(HARBOR_SCORER) $(GOAL_CHECK_BUILD)/tests/write_reward.py
 	$(call write_build_info,$(GOAL_CHECK_BUILD)/tests,goal-check-workflow,$(SCENARIO))
 	echo $(SCENARIO) > $(GOAL_CHECK_BUILD)/environment/seed/scenario
 	echo $(AGENT) > $(GOAL_CHECK_BUILD)/environment/seed/agent
@@ -418,3 +462,17 @@ _harbor-test-goal-check:
 	@echo ""
 	@echo "=== Test Results ==="
 	@cat $$(ls -td tests/harbor/jobs/*/$$(echo goal-check-workflow-$(AGENT)-$(SCENARIO) | cut -c1-32)__*/verifier/test-stdout.txt 2>/dev/null | head -1)
+	@echo ""
+	@echo "=== Score, cost and pass rate ==="
+	$(HARBOR_REPORT)
+
+# Score, pass rate, pass^k, cost, turns, time and tokens for harbor jobs, read
+# from harbor's rewards and the agents' own logs. JOBS is one or more job
+# directories, or a directory above them.
+JOBS ?= tests/harbor/jobs
+harbor-score-report:
+	python3 tests/harbor/scoring/report.py $(JOBS)
+
+# The scoring scripts' own tests; no container or agent needed.
+harbor-scoring-test:
+	python3 -m pytest tests/harbor/scoring -q
