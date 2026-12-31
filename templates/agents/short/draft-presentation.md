@@ -1,5 +1,7 @@
 ## Presenting Drafts and Confirmations
 
-Always show a draft in full as plain chat text first; never put the draft itself inside a yes/no
-or multiple-choice dialog. A short confirmation question may follow it.
+A large draft (more than one section, a table or code block, or over ~20 lines) goes in a file:
+give the user its path and a short summary, never the draft in the terminal. Show short content
+inline as plain chat text. Never put a draft inside a yes/no or multiple-choice dialog; a short
+confirmation question may follow it. Before presenting a large draft, read the full guidance.
 Managed by `{{command}} init`; full guidance: [{{guidance_path}}]({{guidance_path}}).
